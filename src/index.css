@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+@theme {
+    --color-gray-1: #121214;
+    --color-gray-2: #202024;
+    --color-gray-3: #29292e;
+    --color-gray-3: #29292e;
+    --color-gray-3: #29292e;
+    --color-gray-4: #323238;
+    --color-gray-5: #7c7c8a;
+    --color-gray-6: #c4c4cc;
+    --color-gray-7: #e1e1e6;
+    --color-white: #ffffff;
+
+    --color-bg-main: var(--color-gray-3);
+    --color-surface: var(--color-gray-1);
+    --color-on-surface: var(--color-white);
+    --color-text: var(--color-gray-6);
+    --color-heading: var(--color-gray-7);
+    --color-placeholder: var(--color-gray-5);
+    --color-brand: var(--color-green-700);
+    --color-brand-hover: var(--color-green-600);
+}
+
+@layer base {
+    body {
+        background-color: var(--color-bg-main);
+    }
+}
