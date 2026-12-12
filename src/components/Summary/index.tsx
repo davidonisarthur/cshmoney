@@ -1,4 +1,4 @@
-export default function Summary() {
+export function Summary() {
   return (
     <section
       aria-label="Resumo financeiro"
