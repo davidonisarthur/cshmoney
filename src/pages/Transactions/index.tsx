@@ -1,8 +1,8 @@
-import Header from "../../components/Header";
-import SearchForm from "../../components/SearchForm";
-import Summary from "../../components/Summary";
+import { Header } from "../../components/Header";
+import { SearchForm } from "../../components/SearchForm";
+import { Summary } from "../../components/Summary";
 
-export default function Transactions() {
+export function Transactions() {
   return (
     <>
       <Header />
