@@ -1,0 +1,52 @@
+{
+  "transactions": [
+    {
+      "id": "1",
+      "description": "Desenvolvimento de site",
+      "type": "income",
+      "category": "Venda",
+      "price": 12000,
+      "createdAt": "2026-06-13T12:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "description": "Aluguel do escritório",
+      "type": "outcome",
+      "category": "Despesa",
+      "price": 2500,
+      "createdAt": "2026-06-10T12:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "description": "Consultoria de marketing",
+      "type": "income",
+      "category": "Venda",
+      "price": 4800,
+      "createdAt": "2026-06-08T12:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "description": "Assinatura de software",
+      "type": "outcome",
+      "category": "Despesa",
+      "price": 149.9,
+      "createdAt": "2026-06-05T12:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "description": "Manutenção de servidor",
+      "type": "outcome",
+      "category": "Despesa",
+      "price": 780,
+      "createdAt": "2026-06-02T12:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "description": "Design de logotipo",
+      "type": "income",
+      "category": "Venda",
+      "price": 3200,
+      "createdAt": "2026-05-30T12:00:00.000Z"
+    }
+  ]
+}
