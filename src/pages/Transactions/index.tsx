@@ -1,8 +1,39 @@
+import { useEffect, useState } from "react";
 import { Header } from "../../components/Header";
 import { SearchForm } from "../../components/SearchForm";
 import { Summary } from "../../components/Summary";
 
+interface Transaction {
+  id: string;
+  description: string;
+  type: "income" | "outcome";
+  price: number;
+  category: string;
+  createdAt: string;
+}
+
 export function Transactions() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+
+  useEffect(() => {
+    async function loadTransactions() {
+      try {
+        const response = await fetch("http://localhost:3000/transactions");
+
+        if (!response.ok) {
+          throw new Error(`Erro ao buscar transações: ${response.status}`);
+        }
+
+        const data: Transaction[] = await response.json();
+        setTransactions(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    loadTransactions();
+  }, []);
+
   return (
     <>
       <Header />
@@ -29,63 +60,32 @@ export function Transactions() {
           </thead>
 
           <tbody>
-            <tr className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2">
-              <td className="px-4 py-4 text-heading">
-                Desenvolvimento de site
-              </td>
-              <td className="px-4 py-4 text-right font-bold tabular-nums text-green-500">
-                R$ 12.000,00
-              </td>
-              <td className="px-4 py-4">Venda</td>
-              <td className="px-4 py-4 tabular-nums">13/06/2026</td>
-            </tr>
-
-            <tr className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2">
-              <td className="px-4 py-4 text-heading">Aluguel do escritório</td>
-              <td className="px-4 py-4 text-right font-bold tabular-nums text-red-400">
-                R$ 2.500,00
-              </td>
-              <td className="px-4 py-4">Despesa</td>
-              <td className="px-4 py-4 tabular-nums">10/06/2026</td>
-            </tr>
-
-            <tr className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2">
-              <td className="px-4 py-4 text-heading">
-                Consultoria de marketing
-              </td>
-              <td className="px-4 py-4 text-right font-bold tabular-nums text-green-500">
-                R$ 4.800,00
-              </td>
-              <td className="px-4 py-4">Venda</td>
-              <td className="px-4 py-4 tabular-nums">08/06/2026</td>
-            </tr>
-
-            <tr className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2">
-              <td className="px-4 py-4 text-heading">Assinatura de software</td>
-              <td className="px-4 py-4 text-right font-bold tabular-nums text-red-400">
-                R$ 149,90
-              </td>
-              <td className="px-4 py-4">Despesa</td>
-              <td className="px-4 py-4 tabular-nums">05/06/2026</td>
-            </tr>
-
-            <tr className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2">
-              <td className="px-4 py-4 text-heading">Manutenção de servidor</td>
-              <td className="px-4 py-4 text-right font-bold tabular-nums text-red-400">
-                R$ 780,00
-              </td>
-              <td className="px-4 py-4">Despesa</td>
-              <td className="px-4 py-4 tabular-nums">02/06/2026</td>
-            </tr>
-
-            <tr className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2">
-              <td className="px-4 py-4 text-heading">Design de logotipo</td>
-              <td className="px-4 py-4 text-right font-bold tabular-nums text-green-500">
-                R$ 3.200,00
-              </td>
-              <td className="px-4 py-4">Venda</td>
-              <td className="px-4 py-4 tabular-nums">30/05/2026</td>
-            </tr>
+            {transactions.map((transaction) => (
+              <tr
+                key={transaction.id}
+                className="border-b border-gray-4 text-text transition-colors hover:bg-gray-2"
+              >
+                <td className="px-4 py-4 text-heading">
+                  {transaction.description}
+                </td>
+                <td
+                  className={`px-4 py-4 text-right font-bold tabular-nums ${
+                    transaction.type === "income"
+                      ? "text-green-500"
+                      : "text-red-400"
+                  }`}
+                >
+                  {transaction.price.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL",
+                  })}
+                </td>
+                <td className="px-4 py-4">{transaction.category}</td>
+                <td className="px-4 py-4 tabular-nums">
+                  {new Date(transaction.createdAt).toLocaleDateString("pt-BR")}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
