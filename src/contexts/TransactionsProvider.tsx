@@ -10,7 +10,7 @@ export function TransactionsProvider({ children }: TransactionProviderProps) {
 
   useEffect(() => {
     async function loadTransactions() {
-      const response = await fetch("http://localhost:3000");
+      const response = await fetch("http://localhost:3000/transactions");
       const data = await response.json();
 
       setTransactions(data);
