@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { TransactionContext } from "../../contexts/TransactionContext";
+import { priceFormatter } from "../../utils/formatter";
 
 export function Summary() {
   const { transactions } = useContext(TransactionContext);
@@ -35,7 +36,7 @@ export function Summary() {
           </span>
         </header>
         <p className="mt-2 text-2xl font-bold tabular-nums text-heading">
-          {summary.income}
+          {priceFormatter.format(summary.income)}
         </p>
       </article>
 
@@ -47,7 +48,7 @@ export function Summary() {
           </span>
         </header>
         <p className="mt-2 text-2xl font-bold tabular-nums text-heading">
-          {summary.outcome}
+          {priceFormatter.format(summary.outcome)}
         </p>
       </article>
 
@@ -58,7 +59,9 @@ export function Summary() {
             $
           </span>
         </header>
-        <p className="mt-2 text-2xl font-bold tabular-nums">{summary.total}</p>
+        <p className="mt-2 text-2xl font-bold tabular-nums">
+          {priceFormatter.format(summary.total)}
+        </p>
       </article>
     </section>
   );
