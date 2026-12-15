@@ -3,6 +3,7 @@ import { Header } from "../../components/Header";
 import { SearchForm } from "../../components/SearchForm";
 import { Summary } from "../../components/Summary";
 import { TransactionContext } from "../../contexts/TransactionContext";
+import { dateFormatter, priceFormatter } from "../../utils/formatter";
 
 export function Transactions() {
   const { transactions } = useContext(TransactionContext);
@@ -48,14 +49,11 @@ export function Transactions() {
                       : "text-red-400"
                   }`}
                 >
-                  {transaction.price.toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL",
-                  })}
+                  {priceFormatter.format(transaction.price)}
                 </td>
                 <td className="px-4 py-4">{transaction.category}</td>
                 <td className="px-4 py-4 tabular-nums">
-                  {new Date(transaction.createdAt).toLocaleDateString("pt-BR")}
+                  {dateFormatter.format(new Date(transaction.createdAt))}
                 </td>
               </tr>
             ))}
