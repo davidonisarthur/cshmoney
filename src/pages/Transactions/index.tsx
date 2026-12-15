@@ -1,38 +1,12 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import { Header } from "../../components/Header";
 import { SearchForm } from "../../components/SearchForm";
 import { Summary } from "../../components/Summary";
-
-interface Transaction {
-  id: string;
-  description: string;
-  type: "income" | "outcome";
-  price: number;
-  category: string;
-  createdAt: string;
-}
+import { TransactionContext } from "../../contexts/TransactionContext";
+import { dateFormatter, priceFormatter } from "../../utils/formatter";
 
 export function Transactions() {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-
-  useEffect(() => {
-    async function loadTransactions() {
-      try {
-        const response = await fetch("http://localhost:3000/transactions");
-
-        if (!response.ok) {
-          throw new Error(`Erro ao buscar transações: ${response.status}`);
-        }
-
-        const data: Transaction[] = await response.json();
-        setTransactions(data);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    loadTransactions();
-  }, []);
+  const { transactions } = useContext(TransactionContext);
 
   return (
     <>
@@ -75,14 +49,11 @@ export function Transactions() {
                       : "text-red-400"
                   }`}
                 >
-                  {transaction.price.toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL",
-                  })}
+                  {priceFormatter.format(transaction.price)}
                 </td>
                 <td className="px-4 py-4">{transaction.category}</td>
                 <td className="px-4 py-4 tabular-nums">
-                  {new Date(transaction.createdAt).toLocaleDateString("pt-BR")}
+                  {dateFormatter.format(new Date(transaction.createdAt))}
                 </td>
               </tr>
             ))}
