@@ -1,4 +1,27 @@
+import { useContext } from "react";
+import { TransactionContext } from "../../contexts/TransactionContext";
+
 export function Summary() {
+  const { transactions } = useContext(TransactionContext);
+
+  const summary = transactions.reduce(
+    (acc, transaction) => {
+      if (transaction.type === "income") {
+        acc.income += transaction.price;
+        acc.total += transaction.price;
+      } else {
+        acc.outcome += transaction.price;
+        acc.total -= transaction.price;
+      }
+      return acc;
+    },
+    {
+      income: 0,
+      outcome: 0,
+      total: 0,
+    },
+  );
+
   return (
     <section
       aria-label="Resumo financeiro"
@@ -12,7 +35,7 @@ export function Summary() {
           </span>
         </header>
         <p className="mt-2 text-2xl font-bold tabular-nums text-heading">
-          R$ 17.400,00
+          {summary.income}
         </p>
       </article>
 
@@ -24,7 +47,7 @@ export function Summary() {
           </span>
         </header>
         <p className="mt-2 text-2xl font-bold tabular-nums text-heading">
-          R$ 1.259,00
+          {summary.outcome}
         </p>
       </article>
 
@@ -35,7 +58,7 @@ export function Summary() {
             $
           </span>
         </header>
-        <p className="mt-2 text-2xl font-bold tabular-nums">R$ 16.141,00</p>
+        <p className="mt-2 text-2xl font-bold tabular-nums">{summary.total}</p>
       </article>
     </section>
   );
