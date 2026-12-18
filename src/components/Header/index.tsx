@@ -1,4 +1,4 @@
-import { NewTransactionModal } from "../NewTranscationModal";
+import { NewTransactionModal } from "../NewTransactionModal";
 
 export function Header() {
   return (
